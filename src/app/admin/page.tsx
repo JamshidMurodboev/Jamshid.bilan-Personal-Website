@@ -32,7 +32,7 @@ interface MonthlyData {
 
 interface RecentUser {
   id: string
-  name: string
+  full_name: string
   created_at: string
 }
 
@@ -153,7 +153,7 @@ export default function AdminDashboard() {
         supabase.from('inquiries').select('*', { count: 'exact', head: true }).eq('status', 'new'),
         supabase.from('site_users').select('created_at').order('created_at', { ascending: true }),
         supabase.from('student_results').select('category'),
-        supabase.from('site_users').select('id, name, created_at').order('created_at', { ascending: false }).limit(5),
+        supabase.from('site_users').select('id, full_name, created_at').order('created_at', { ascending: false }).limit(5),
       ])
 
       setStats({
@@ -214,7 +214,7 @@ export default function AdminDashboard() {
       setRecentUsers(
         ((recentUsersData ?? []) as RecentUser[]).map((u) => ({
           id: u.id,
-          name: u.name ?? 'Nomsiz',
+          full_name: u.full_name ?? 'Nomsiz',
           created_at: u.created_at,
         }))
       )
@@ -491,10 +491,10 @@ export default function AdminDashboard() {
                 <li key={user.id} className="flex items-center justify-between py-3">
                   <div className="flex items-center gap-3">
                     <div className="w-8 h-8 rounded-full bg-teal-100 dark:bg-teal-900 flex items-center justify-center text-teal-700 dark:text-teal-300 font-semibold text-sm">
-                      {(user.name ?? 'N')[0].toUpperCase()}
+                      {(user.full_name ?? 'N')[0].toUpperCase()}
                     </div>
                     <span className="text-sm font-medium text-gray-800 dark:text-gray-100">
-                      {user.name}
+                      {user.full_name}
                     </span>
                   </div>
                   <span className="text-xs text-gray-400 dark:text-gray-500">

@@ -18,7 +18,7 @@ export default function HeroSection() {
   ];
 
   return (
-    <section id="hero" className="relative bg-gradient-to-br from-[#e8f5f4] via-white to-[#e0f2f1] dark:from-[#071212] dark:via-[#0d1117] dark:to-[#091a1a] overflow-hidden pt-24 pb-0">
+    <section id="hero" className="relative bg-gradient-to-br from-[#e8f5f4] via-white to-[#e0f2f1] dark:from-[#071212] dark:via-[#0d1117] dark:to-[#091a1a] overflow-x-hidden pt-24 pb-0">
       {/* Background decoration */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
         <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-teal-500/8 dark:bg-teal-500/5 rounded-full blur-3xl transform translate-x-1/3 -translate-y-1/4 animate-blob" />

@@ -1,5 +1,4 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { createClient } from '@/lib/supabase/server'
 
 const SYSTEM_PROMPT = `You are a data extraction assistant for an educational consulting admin panel.
 The admin will paste raw text (in any language — Uzbek, Russian, English, or mixed) about one of these content types:
@@ -60,9 +59,8 @@ news:
 Leave fields as empty string or null if not found in the text. Do not invent facts.`
 
 export async function POST(req: NextRequest) {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
-  if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  const adminCookie = req.cookies.get('admin_logged_in')?.value
+  if (!adminCookie) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
 
   const { text } = await req.json()
   if (!text?.trim()) return NextResponse.json({ error: 'No text provided' }, { status: 400 })
@@ -75,7 +73,7 @@ export async function POST(req: NextRequest) {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
       body: JSON.stringify({
-        model: 'llama-3.3-70b-versatile',
+        model: 'openai/gpt-oss-120b',
         max_tokens: 2048,
         temperature: 0.1,
         messages: [

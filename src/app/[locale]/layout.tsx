@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, setRequestLocale } from 'next-intl/server';
-import { Analytics } from '@vercel/analytics/react';
 import Script from 'next/script';
 import '../globals.css';
 import Header from '@/components/layout/Header';
@@ -44,6 +43,11 @@ export async function generateMetadata({ params: { locale } }: { params: { local
       url: `https://jamshidbilan.uz/${locale}`,
       locale: locale === 'ru' ? 'ru_RU' : locale === 'en' ? 'en_US' : 'uz_UZ',
       siteName: 'Jamshid Murodboev',
+      images: [{ url: 'https://jamshidbilan.uz/og-image.jpg', width: 1200, height: 630, alt: 'Jamshid Murodboev' }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      images: ['https://jamshidbilan.uz/og-image.jpg'],
     },
   };
 }
@@ -96,7 +100,6 @@ export default async function LocaleLayout({
           </AuthProvider>
         </NextIntlClientProvider>
         <PageViewTracker />
-        <Analytics />
       </body>
     </html>
   );

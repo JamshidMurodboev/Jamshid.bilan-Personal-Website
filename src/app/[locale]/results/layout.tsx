@@ -14,9 +14,12 @@ export async function generateMetadata({ params: { locale } }: { params: { local
   return {
     title: titles[locale] ?? titles.uz,
     description: descriptions[locale] ?? descriptions.uz,
+    alternates: { canonical: `https://jamshidbilan.uz/${locale}/results` },
     openGraph: {
       title: titles[locale] ?? titles.uz,
       description: descriptions[locale] ?? descriptions.uz,
+      url: `https://jamshidbilan.uz/${locale}/results`,
+      images: [{ url: 'https://jamshidbilan.uz/og-image.jpg', width: 1200, height: 630 }],
     },
   };
 }

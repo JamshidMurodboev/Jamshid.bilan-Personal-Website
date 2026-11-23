@@ -27,7 +27,7 @@ export default function AboutSection() {
 
   useEffect(() => {
     const supabase = createClient();
-    supabase.from('about_content').select('*').single().then(({ data }) => {
+    supabase.from('about_content').select('*').limit(1).maybeSingle().then(({ data }) => {
       if (data) {
         const creds = data[`credentials_${locale}`] as string[];
         setDb({
@@ -44,7 +44,7 @@ export default function AboutSection() {
   const photo = db?.photo_url || '/about-paris.jpg';
 
   return (
-    <section id="about" className="py-24 md:py-32 px-4 bg-white dark:bg-[#0d1117]">
+    <section id="about" className="py-24 md:py-32 px-4 bg-white dark:bg-[#0d1117] overflow-x-hidden">
       <div className="max-w-6xl mx-auto">
         {/* Section label */}
         <AnimateIn direction="up" className="text-center mb-16">

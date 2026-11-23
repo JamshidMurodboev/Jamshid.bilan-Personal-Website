@@ -75,7 +75,7 @@ export default function AdminAboutPage() {
 
   useEffect(() => {
     const supabase = createClient();
-    supabase.from('about_content').select('*').single().then(({ data }) => {
+    supabase.from('about_content').select('*').limit(1).maybeSingle().then(({ data }) => {
       if (data) {
         setRowId(data.id);
         setForm({
