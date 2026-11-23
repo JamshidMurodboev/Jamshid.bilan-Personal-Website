@@ -24,6 +24,7 @@ const navLinks: NavLink[] = [
   { href: '/admin/users', label: 'Foydalanuvchilar' },
   { href: '/admin/ai-assistant', label: '✦ AI Yordamchi' },
   { href: '/admin/about', label: 'Men haqimda' },
+  { href: '/admin/test-auth', label: '🔗 Test Auth' },
 ]
 
 function LangToggle() {
