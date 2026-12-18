@@ -96,7 +96,7 @@ export default function ScholarshipsPage() {
             )}
           </div>
         </div>
-        <TelegramSection category="scholarships" />
+        <TelegramSection category="scholarships" locale={locale} />
       </div>
     </div>
     </AuthGuard>

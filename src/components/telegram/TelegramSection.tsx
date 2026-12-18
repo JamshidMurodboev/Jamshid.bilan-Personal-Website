@@ -5,7 +5,7 @@ import TelegramPostCard from './TelegramPostCard'
 import type { TelegramChannelPost } from '@/lib/supabase/types'
 import { createClient } from '@/lib/supabase/client'
 
-export default function TelegramSection({ category }: { category: 'news' | 'scholarships' | 'results' | 'services' }) {
+export default function TelegramSection({ category, locale = 'uz' }: { category: 'news' | 'scholarships' | 'results' | 'services'; locale?: string }) {
   const [posts, setPosts] = useState<TelegramChannelPost[]>([])
 
   useEffect(() => {
@@ -32,7 +32,7 @@ export default function TelegramSection({ category }: { category: 'news' | 'scho
         Telegram kanalidan
       </h2>
       <div className="grid gap-6 sm:grid-cols-2">
-        {posts.map(p => <TelegramPostCard key={p.id} post={p} />)}
+        {posts.map(p => <TelegramPostCard key={p.id} post={p} locale={locale} />)}
       </div>
     </div>
   )

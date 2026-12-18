@@ -59,7 +59,7 @@ export default async function NewsPage({ params: { locale } }: { params: { local
               Telegram kanalidan
             </h2>
             <div className="grid gap-6 sm:grid-cols-2">
-              {tgPosts.map(p => <TelegramPostCard key={p.id} post={p} />)}
+              {tgPosts.map(p => <TelegramPostCard key={p.id} post={p} locale={locale} />)}
             </div>
           </div>
         )}

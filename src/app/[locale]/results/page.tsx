@@ -102,7 +102,7 @@ export default function ResultsPage() {
             {t('tuitionNote')}
           </div>
         )}
-        <TelegramSection category="results" />
+        <TelegramSection category="results" locale={locale} />
       </div>
     </div>
     </AuthGuard>

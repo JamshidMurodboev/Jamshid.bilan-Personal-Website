@@ -133,7 +133,7 @@ export default function ServicesPage() {
           </div>
           </>
         )}
-        <TelegramSection category="services" />
+        <TelegramSection category="services" locale={locale} />
       </div>
     </div>
     </AuthGuard>
