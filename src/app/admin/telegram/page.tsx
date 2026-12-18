@@ -31,6 +31,9 @@ export default function TelegramAdminPage() {
   const [saving, setSaving] = useState<string | null>(null)
   const [setupStatus, setSetupStatus] = useState<string | null>(null)
   const [settingUp, setSettingUp] = useState(false)
+  const [fetchLimit, setFetchLimit] = useState('50')
+  const [fetching, setFetching] = useState(false)
+  const [fetchStatus, setFetchStatus] = useState<string | null>(null)
 
   async function load() {
     setLoading(true)
@@ -72,6 +75,24 @@ export default function TelegramAdminPage() {
     setSettingUp(false)
   }
 
+  async function fetchOldPosts() {
+    setFetching(true)
+    setFetchStatus(null)
+    const res = await fetch('/api/telegram/channel-fetch', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ limit: Number(fetchLimit) }),
+    })
+    const data = await res.json()
+    if (!res.ok) {
+      setFetchStatus(`❌ Xato: ${data.error || res.status}`)
+    } else {
+      setFetchStatus(`✅ ${data.saved} ta post olindi (${data.skipped} ta o'tkazib yuborildi)`)
+      load()
+    }
+    setFetching(false)
+  }
+
   const filtered = posts.filter(p => p.status === tab)
 
   return (
@@ -97,6 +118,37 @@ export default function TelegramAdminPage() {
           {setupStatus}
         </div>
       )}
+
+      {/* Fetch old posts panel */}
+      <div className="mb-6 p-4 bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700 rounded-xl">
+        <p className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">📥 Eski postlarni olish</p>
+        <p className="text-xs text-gray-400 dark:text-gray-500 mb-3">Bot kanalga qo'shilgandan beri bo'lgan postlar olinadi (Telegram 24 soat saqlab turadi)</p>
+        <div className="flex items-center gap-3">
+          <select
+            value={fetchLimit}
+            onChange={e => setFetchLimit(e.target.value)}
+            className="border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 text-sm bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100"
+          >
+            <option value="10">10 ta post</option>
+            <option value="50">50 ta post</option>
+            <option value="100">100 ta post</option>
+            <option value="200">200 ta post</option>
+            <option value="500">500 ta post</option>
+          </select>
+          <button
+            onClick={fetchOldPosts}
+            disabled={fetching}
+            className="px-4 py-2 bg-gray-700 hover:bg-gray-600 dark:bg-gray-600 dark:hover:bg-gray-500 text-white text-sm font-medium rounded-lg transition-colors disabled:opacity-50"
+          >
+            {fetching ? 'Olinmoqda...' : 'Olish'}
+          </button>
+        </div>
+        {fetchStatus && (
+          <p className={`mt-2 text-xs ${fetchStatus.startsWith('✅') ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400'}`}>
+            {fetchStatus}
+          </p>
+        )}
+      </div>
 
       <p className="text-sm text-gray-500 dark:text-gray-400 mb-6">
         Telegram kanalingizdan kelgan postlarni ko&apos;rib chiqing va qaysi sahifaga qo&apos;shishni tanlang.
