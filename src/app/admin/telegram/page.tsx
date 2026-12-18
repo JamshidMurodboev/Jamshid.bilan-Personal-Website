@@ -34,6 +34,10 @@ export default function TelegramAdminPage() {
   const [fetchLimit, setFetchLimit] = useState('50')
   const [fetching, setFetching] = useState(false)
   const [fetchStatus, setFetchStatus] = useState<string | null>(null)
+  const [showManual, setShowManual] = useState(false)
+  const [manualText, setManualText] = useState('')
+  const [manualSaving, setManualSaving] = useState(false)
+  const [manualStatus, setManualStatus] = useState<string | null>(null)
 
   async function load() {
     setLoading(true)
@@ -93,6 +97,27 @@ export default function TelegramAdminPage() {
     setFetching(false)
   }
 
+  async function saveManual() {
+    if (!manualText.trim()) return
+    setManualSaving(true)
+    setManualStatus(null)
+    const res = await fetch('/api/admin/telegram-posts', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text: manualText.trim() }),
+    })
+    if (res.ok) {
+      setManualText('')
+      setManualStatus('✅ Post qo\'shildi')
+      setShowManual(false)
+      load()
+    } else {
+      const d = await res.json()
+      setManualStatus(`❌ Xato: ${d.error || res.status}`)
+    }
+    setManualSaving(false)
+  }
+
   const filtered = posts.filter(p => p.status === tab)
 
   return (
@@ -147,6 +172,45 @@ export default function TelegramAdminPage() {
           <p className={`mt-2 text-xs ${fetchStatus.startsWith('✅') ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400'}`}>
             {fetchStatus}
           </p>
+        )}
+      </div>
+
+      {/* Manual post form */}
+      <div className="mb-6 p-4 bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700 rounded-xl">
+        <div className="flex items-center justify-between mb-1">
+          <p className="text-sm font-medium text-gray-700 dark:text-gray-300">✏️ Qo'lda post qo'shish</p>
+          <button
+            onClick={() => { setShowManual(v => !v); setManualStatus(null) }}
+            className="text-xs text-teal-600 dark:text-teal-400 hover:underline"
+          >
+            {showManual ? 'Yopish' : 'Ochish'}
+          </button>
+        </div>
+        {manualStatus && (
+          <p className={`text-xs mt-1 ${manualStatus.startsWith('✅') ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400'}`}>
+            {manualStatus}
+          </p>
+        )}
+        {showManual && (
+          <div className="mt-3 flex flex-col gap-3">
+            <textarea
+              value={manualText}
+              onChange={e => setManualText(e.target.value)}
+              rows={5}
+              placeholder="Post matnini kiriting..."
+              className="w-full border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 text-sm bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-teal-500 resize-none"
+            />
+            <div className="flex items-center justify-between">
+              <span className="text-xs text-gray-400">{manualText.length} belgi</span>
+              <button
+                onClick={saveManual}
+                disabled={manualSaving || !manualText.trim()}
+                className="px-4 py-2 bg-teal-600 hover:bg-teal-700 disabled:opacity-40 text-white text-sm font-medium rounded-lg transition-colors"
+              >
+                {manualSaving ? 'Saqlanmoqda...' : 'Qoralama sifatida saqlash'}
+              </button>
+            </div>
+          </div>
         )}
       </div>
 

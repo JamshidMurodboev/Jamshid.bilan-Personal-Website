@@ -41,3 +41,22 @@ export async function PATCH(req: NextRequest) {
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
   return NextResponse.json({ ok: true });
 }
+
+export async function POST(req: NextRequest) {
+  if (!isAdmin(req)) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+
+  const { text } = await req.json();
+  if (!text?.trim()) return NextResponse.json({ error: 'text required' }, { status: 400 });
+
+  const { error } = await supabase.from('telegram_channel_posts').insert({
+    telegram_message_id: Date.now(),
+    telegram_chat_id: 0,
+    text: text.trim(),
+    media_urls: [],
+    media_type: null,
+    status: 'pending',
+  });
+
+  if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+  return NextResponse.json({ ok: true });
+}
