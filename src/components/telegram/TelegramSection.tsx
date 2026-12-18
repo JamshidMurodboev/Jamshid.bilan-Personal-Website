@@ -16,7 +16,8 @@ export default function TelegramSection({ category, locale = 'uz' }: { category:
       .eq('category', category)
       .order('published_at', { ascending: false })
       .limit(20)
-      .then(({ data }) => {
+      .then(({ data, error }) => {
+        if (error) console.error('[TelegramSection]', error.message)
         if (data && data.length > 0) setPosts(data as TelegramChannelPost[])
       })
   }, [category])
