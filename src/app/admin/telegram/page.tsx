@@ -62,9 +62,13 @@ export default function TelegramAdminPage() {
     setSetupStatus(null)
     const res = await fetch('/api/telegram/channel-init')
     const data = await res.json()
-    setSetupStatus(data.result?.ok
-      ? '✅ Webhook muvaffaqiyatli ulandi! Endi Telegram kanalingizga post yozing.'
-      : `❌ Xato: ${JSON.stringify(data.result)}`)
+    if (!res.ok) {
+      setSetupStatus(`❌ Xato: ${data.error || res.status}`)
+    } else {
+      setSetupStatus(data.result?.ok
+        ? '✅ Webhook muvaffaqiyatli ulandi! Endi Telegram kanalingizga post yozing.'
+        : `❌ Telegram xatosi: ${JSON.stringify(data.result)}`)
+    }
     setSettingUp(false)
   }
 

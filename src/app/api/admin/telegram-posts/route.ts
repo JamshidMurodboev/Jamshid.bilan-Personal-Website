@@ -2,9 +2,9 @@ import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 import { cookies } from 'next/headers';
 
-function isAdmin() {
+async function isAdmin() {
   try {
-    const cookieStore = cookies();
+    const cookieStore = await cookies();
     return cookieStore.get('admin_logged_in')?.value === 'true';
   } catch { return false; }
 }
@@ -15,7 +15,7 @@ const supabase = createClient(
 );
 
 export async function GET() {
-  if (!isAdmin()) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  if (!await isAdmin()) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 
   const { data, error } = await supabase
     .from('telegram_channel_posts')
@@ -28,7 +28,7 @@ export async function GET() {
 }
 
 export async function PATCH(req: NextRequest) {
-  if (!isAdmin()) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  if (!await isAdmin()) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 
   const { id, status, category } = await req.json();
   if (!id) return NextResponse.json({ error: 'id required' }, { status: 400 });
