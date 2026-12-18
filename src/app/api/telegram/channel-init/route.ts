@@ -1,9 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { cookies } from 'next/headers';
 
 export async function GET(req: NextRequest) {
-  const cookieStore = await cookies();
-  if (cookieStore.get('admin_logged_in')?.value !== 'true') {
+  if (req.cookies.get('admin_logged_in')?.value !== 'true') {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
 
