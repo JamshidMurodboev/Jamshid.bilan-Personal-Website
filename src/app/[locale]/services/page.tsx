@@ -9,6 +9,7 @@ import { useAuth } from '@/lib/auth';
 import FavouriteButton from '@/components/shared/FavouriteButton';
 import PageNav from '@/components/shared/PageNav';
 import type { Service } from '@/lib/supabase/types';
+import TelegramSection from '@/components/telegram/TelegramSection';
 
 function priceDisplay(s: Service, t: (k: string) => string) {
   if (s.currency === 'FREE') return t('free');
@@ -132,6 +133,7 @@ export default function ServicesPage() {
           </div>
           </>
         )}
+        <TelegramSection category="services" />
       </div>
     </div>
     </AuthGuard>

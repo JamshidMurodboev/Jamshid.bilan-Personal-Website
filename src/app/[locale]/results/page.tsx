@@ -7,6 +7,7 @@ import AuthGuard from '@/components/auth/AuthGuard'
 import StudentCard from '@/components/results/StudentCard'
 import PageNav from '@/components/shared/PageNav'
 import type { StudentResult } from '@/lib/supabase/types'
+import TelegramSection from '@/components/telegram/TelegramSection'
 import { useParams } from 'next/navigation'
 
 const SAMPLE_RESULTS: StudentResult[] = [
@@ -101,6 +102,7 @@ export default function ResultsPage() {
             {t('tuitionNote')}
           </div>
         )}
+        <TelegramSection category="results" />
       </div>
     </div>
     </AuthGuard>

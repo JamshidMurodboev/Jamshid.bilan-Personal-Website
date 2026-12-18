@@ -272,3 +272,17 @@ export interface SiteUser {
   status: 'active' | 'blocked'
   language_certificate?: string
 }
+
+export interface TelegramChannelPost {
+  id: string;
+  telegram_message_id: number;
+  telegram_chat_id: number;
+  text: string | null;
+  media_urls: string[];
+  media_type: string | null;
+  status: 'pending' | 'published' | 'rejected';
+  category: 'news' | 'scholarships' | 'results' | 'services' | null;
+  published_at: string | null;
+  created_at: string;
+  updated_at: string;
+}

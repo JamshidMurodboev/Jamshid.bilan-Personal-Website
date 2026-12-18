@@ -7,6 +7,7 @@ import AuthGuard from '@/components/auth/AuthGuard';
 import ScholarshipFilters from '@/components/scholarships/ScholarshipFilters';
 import PageNav from '@/components/shared/PageNav';
 import type { Scholarship } from '@/lib/supabase/types';
+import TelegramSection from '@/components/telegram/TelegramSection';
 
 export default function ScholarshipsPage() {
   const locale = useLocale();
@@ -95,6 +96,7 @@ export default function ScholarshipsPage() {
             )}
           </div>
         </div>
+        <TelegramSection category="scholarships" />
       </div>
     </div>
     </AuthGuard>

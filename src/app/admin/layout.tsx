@@ -16,6 +16,7 @@ const navLinks: NavLink[] = [
   { href: '/admin/universities', label: 'Universitetlar' },
   { href: '/admin/results', label: 'Natijalar' },
   { href: '/admin/news', label: 'Yangiliklar' },
+  { href: '/admin/telegram', label: '✈ Telegram' },
   { href: '/admin/services', label: 'Xizmatlar' },
   { href: '/admin/process', label: 'Jarayon' },
   { href: '/admin/faq', label: 'Savollar' },
