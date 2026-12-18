@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 
 function isAdmin(req: NextRequest) {
-  return req.cookies.get('admin_logged_in')?.value === 'true';
+  return !!req.cookies.get('admin_logged_in')?.value;
 }
 
 const supabase = createClient(
